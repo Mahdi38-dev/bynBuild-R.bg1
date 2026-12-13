@@ -1,0 +1,25 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '3.38.5'}
+      - name: Generate Android project
+        run: |
+          flutter create --platforms=android --project-name rbg --org com.rbg .
+          rm -rf test
+          F=android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n<application android:requestLegacyExternalStorage="true"|' $F
+          sed -i 's|android:label="rbg"|android:label="R.bg"|' $F
+          sed -i 's|</application>|<meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="subject_segment"/>\n</application>|' $F
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: R.bg-apk
+          path: build/app/outputs/flutter-apk/app-release.apk

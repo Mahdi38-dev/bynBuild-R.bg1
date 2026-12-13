@@ -1,0 +1,20 @@
+name: rbg
+description: R.bg AI photo editor
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  google_mlkit_subject_segmentation: ^0.1.0
+  google_mlkit_commons: any
+  image_picker: ^1.1.2
+  image: ^4.5.4
+  gal: ^2.3.0
+  share_plus: ^10.1.4
+  path_provider: ^2.1.5
+flutter:
+  uses-material-design: true
