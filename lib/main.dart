@@ -195,7 +195,7 @@ class _EditorState extends State<Editor> {
     try {
       await job();
     } catch (e) {
-      if (mounted) toast('${error ?? t('حدث خطأ', 'Something went wrong')}\n$e');
+      if (mounted) toast('${error ?? t('حدث خطأ', 'Something went wrong')}\n${'$e'.split('\n').first}');
     }
     if (mounted) setState(() => busy = false);
   }

@@ -17,6 +17,13 @@ jobs:
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n<application android:requestLegacyExternalStorage="true"|' $F
           sed -i 's|android:label="rbg"|android:label="R.bg"|' $F
           sed -i 's|</application>|<meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="subject_segment"/>\n</application>|' $F
+          cp native/MainActivity.kt android/app/src/main/kotlin/com/rbg/rbg/MainActivity.kt
+          cat >> android/app/build.gradle.kts <<'EOF'
+          dependencies {
+              implementation("com.google.android.gms:play-services-base:18.5.0")
+              implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
+          }
+          EOF
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
